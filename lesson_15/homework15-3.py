@@ -2,16 +2,15 @@ import xml.etree.ElementTree as ET
 import logging
 import sys
 
-data = ET.parse("ideas_for_test/work_with_xml/groups.xml")
-groups = data.findall("group")
-
 logging.basicConfig(level=logging.INFO,
                     format='%(asctime)s - %(levelname)s - %(message)s',
                     stream=sys.stdout)
 
 logger = logging.getLogger("xml_logger")
 
-def finding_coming(number_value):
+def find_incoming_by_group(xml_path, number_value):
+    data = ET.parse(xml_path)
+    groups = data.findall("group")
     for item in groups:
         number = item.find("number")
         incoming = item.find("timingExbytes/incoming")
@@ -24,6 +23,9 @@ def finding_coming(number_value):
 
     return None
 
-number = 3
-data = finding_coming(number)
-logger.info(f"Group {number}: {data}")
+
+if __name__ == "__main__":
+    numbers = [0, 1, 3]
+    for number in numbers:
+        result = find_incoming_by_group("ideas_for_test/work_with_xml/groups.xml", number)
+        logger.info(f"Group {number}: {result}")
