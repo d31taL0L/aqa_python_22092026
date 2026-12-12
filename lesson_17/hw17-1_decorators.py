@@ -29,15 +29,14 @@ def add(a, b):
 def greet(name, greeting="Hello"):
     return f"{greeting}, {name}"
 
-
-add(2, 3)
-greet("Ann", greeting="Hi")
-
 @handle_exceptions
 def divide(a, b):
     return a / b
 
 
-print(divide(10, 2))
-print(divide(10, 0))
-print("Program continues work")
+if __name__ == "__main__":
+    add(2, 3)
+    greet("Ann", greeting="Hi")
+    print(divide(10, 2))
+    print(divide(10, 0))
+    print("Program continues work")

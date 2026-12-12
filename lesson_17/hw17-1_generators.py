@@ -12,9 +12,9 @@ def fibonacci(n):
         left, right = right, left + right
 
 
-
-for x in even_numbers(-1):
-    print(x)
-
-for x in fibonacci(10):
-    print(x)
+if __name__ == "__main__":
+    for x in even_numbers(8):
+        print(x)
+    print("--------------")
+    for x in fibonacci(10):
+        print(x)

@@ -29,10 +29,12 @@ class EvenIterator:
             elif self.current_num % 2 == 0:
                 return self.current_num
 
-lst = []
 
-for num in ReverseIterator(lst):
-    print(num)
+if __name__ == "__main__":
+    lst = [10, 20, 30]
 
-for x in EvenIterator(-1):
-    print(x)
+    for num in ReverseIterator(lst):
+        print(num)
+    print("-------------")
+    for x in EvenIterator(8):
+        print(x)
