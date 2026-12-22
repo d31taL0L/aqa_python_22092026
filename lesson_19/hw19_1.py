@@ -1,9 +1,7 @@
 import datetime
-import logging
+from logger_config import logger
 
 def analyze_heartbeat(filename):
-    logging.basicConfig(filename="hb_test.log", filemode="w", format="%(levelname)s - %(message)s")
-
     with open(f"{filename}", "r") as file:
         lines = file.readlines()
         key = 'TSTFEED0300|7E3E|0400'
@@ -27,9 +25,9 @@ def analyze_heartbeat(filename):
         diffs.append(seconds)
 
         if seconds > 31 and seconds < 33:
-            logging.warning(f"{times[i]} - {seconds}")
+            logger.warning(f"{times[i]} - {seconds}")
         elif seconds >= 33:
-            logging.error(f"{times[i]} - {seconds}")
+            logger.error(f"{times[i]} - {seconds}")
 
 
 if __name__ == "__main__":
